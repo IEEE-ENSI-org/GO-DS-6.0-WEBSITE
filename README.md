@@ -6,10 +6,10 @@ Each teammate designs and builds **one section**. This repo only contains the em
 
 ## The rules
 
-1. **Never push to `main`.** Work on your own branch and open a pull request.
+1. **Never push to `main`.** Work on your own branch and open a pull request. GitHub refuses direct pushes.
 2. **Only change your own section folder.** Ask the team before changing shared files.
-3. **Merge only when CI is green** and a teammate has reviewed your work.
-4. **Never commit passwords, tokens or keys.**
+3. **Merge only when CI is green** and a teammate has approved your pull request. GitHub blocks the merge until then.
+4. **This repo is public.** Never commit passwords, tokens or keys, and never write unannounced event details in code, commits or pull requests.
 5. **Use the standard [commit message format](#commit-messages).**
 
 ## Sections
@@ -87,7 +87,7 @@ gh --version
 
 The commands are the same on Windows and Linux from here on.
 
-The repo is private, so first accept the GitHub invitation you received by email. Then:
+First accept the GitHub invitation you received by email, so you can push your branch. Then:
 
 ```bash
 gh auth login
@@ -254,7 +254,7 @@ If that branch already exists, ask for help before you do anything else.
 **The page shows 404**
 Open `http://localhost:3000/go-ds/`, not `http://localhost:3000/`.
 
-**"Repository not found"**
+**"Permission denied" or error 403 when you push**
 Accept the GitHub invitation, then check your account with `gh auth status`.
 
 **It works on Windows but fails in CI**
