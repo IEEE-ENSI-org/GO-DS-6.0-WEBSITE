@@ -6,10 +6,11 @@ Each teammate designs and builds **one section**. This repo only contains the em
 
 ## The rules
 
-1. **Never push to `main`.** Work on your own branch and open a pull request.
+1. **Never push to `main`.** Work on your own branch and open a pull request. GitHub refuses direct pushes.
 2. **Only change your own section folder.** Ask the team before changing shared files.
-3. **Merge only when CI is green** and a teammate has reviewed your work.
-4. **Never commit passwords, tokens or keys.**
+3. **Merge only when CI is green** and a teammate has approved your pull request. GitHub blocks the merge until then.
+4. **This repo is public.** Never commit passwords, tokens or keys, and never write unannounced event details in code, commits or pull requests.
+5. **Use the standard [commit message format](#commit-messages).**
 
 ## Sections
 
@@ -86,7 +87,7 @@ gh --version
 
 The commands are the same on Windows and Linux from here on.
 
-The repo is private, so first accept the GitHub invitation you received by email. Then:
+First accept the GitHub invitation you received by email, so you can push your branch. Then:
 
 ```bash
 gh auth login
@@ -169,11 +170,46 @@ Then:
 ```bash
 git status
 git add sections/hero
-git commit -m "Add hero layout"
+git commit -m "feat(hero): add layout"
 git push -u origin section/hero
 ```
 
 Also add your images if you have any, for example `git add assets/hero`. After the first push, `git push` is enough. Push often, even if you haven't finished.
+
+### Commit messages
+
+We use [Conventional Commits](https://www.conventionalcommits.org):
+
+```
+type(section): short description
+```
+
+| Type | Use it for | Example |
+|---|---|---|
+| `feat` | Something new | `feat(hero): add register button` |
+| `fix` | A bug fix | `fix(timeline): correct dates on mobile` |
+| `style` | Code formatting only, no visible change | `style(about): format code` |
+| `refactor` | Reorganizing code, same result | `refactor(board): split card component` |
+| `perf` | Making it faster | `perf(hero): compress background image` |
+| `docs` | README or comments | `docs: explain setup on Windows` |
+| `chore` | Packages, settings, maintenance | `chore: update dependencies` |
+| `ci` | The CI workflow | `ci: update Node version` |
+
+- Write in English, in lowercase, with no full stop at the end.
+- Start with a verb: `add`, `fix`, `remove`, not `added` or `fixes`.
+- Keep it under 72 characters.
+- The section is your folder name. Leave it out if the change isn't about one section.
+- Make one commit per change, so each message stays simple.
+
+Changing colours, spacing or layout is `feat` or `fix`, not `style`.
+
+| Bad | Good |
+|---|---|
+| `update` | `feat(sponsors): add logo grid` |
+| `final final` | `fix(contact): align form on mobile` |
+| `Added the hero section and fixed footer.` | Two commits: `feat(hero): add title and date` and `fix(footer): correct links` |
+
+Use the same format for the title of your pull request.
 
 ## 6. Open a pull request
 
@@ -218,7 +254,7 @@ If that branch already exists, ask for help before you do anything else.
 **The page shows 404**
 Open `http://localhost:3000/go-ds/`, not `http://localhost:3000/`.
 
-**"Repository not found"**
+**"Permission denied" or error 403 when you push**
 Accept the GitHub invitation, then check your account with `gh auth status`.
 
 **It works on Windows but fails in CI**
