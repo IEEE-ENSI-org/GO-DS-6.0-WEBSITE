@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Brand colours and fonts. Use them as Tailwind classes:
+   bg-midnight, text-frost, border-steel, font-sans, font-mono... */
+@theme {
+  --color-midnight: #101321;
+  --color-steel: #315b78;
+  --color-muted: #729bb5;
+  --color-ice: #b4c9d9;
+  --color-frost: #e4edf2;
+}
+
+@theme inline {
+  --font-sans: var(--font-primary), sans-serif;
+  --font-mono: var(--font-secondary), monospace;
+}
+
+body {
+  background: var(--color-midnight);
+  color: var(--color-frost);
+}
+
+/* Outline for sections nobody has built yet. Remove the class when you start yours. */
+.placeholder {
+  margin: 1rem;
+  padding: 4rem 1rem;
+  border: 1px dashed var(--color-steel);
+  text-align: center;
+}

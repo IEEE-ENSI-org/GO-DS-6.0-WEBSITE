@@ -1,0 +1,16 @@
+#!/bin/sh
+# Blocks pushes to main. Work on your own branch and open a pull request.
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    # All zeros means main does not exist yet: allow the very first push.
+    case "$remote_sha" in *[!0]*) ;; *) continue ;; esac
+    echo "" >&2
+    echo "  STOP: never push to main." >&2
+    echo "  Push your own branch instead, then open a pull request:" >&2
+    echo "    git switch -c section/your-section" >&2
+    echo "    git push -u origin section/your-section" >&2
+    echo "" >&2
+    exit 1
+  fi
+done
+exit 0
